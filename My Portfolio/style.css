@@ -1,0 +1,210 @@
+:root {
+    --bg-dark: #0a192f;        
+    --surface: #112240;        
+    --accent: #64ffda;         
+    --text-main: #ccd6f6;      
+    --text-muted: #8892b0;     
+    --font: 'Poppins', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none; 
+}
+
+a, button { cursor: none; }
+
+/* --- Sleek Custom Cursor --- */
+.cursor {
+    width: 6px; height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.cursor-follower {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(100, 255, 218, 0.4);
+    background-color: rgba(100, 255, 218, 0.05);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.cursor-hover {
+    width: 50px !important;
+    height: 50px !important;
+    background-color: rgba(100, 255, 218, 0.1);
+    border-color: var(--accent);
+}
+
+/* HIDES CUSTOM CURSOR WHEN VIDEO IS OPEN */
+body.video-active .cursor,
+body.video-active .cursor-follower {
+    display: none !important;
+}
+
+/* --- Interactive Background --- */
+#bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1; 
+    opacity: 0.4;
+}
+
+/* --- Glassmorphism Navbar --- */
+nav {
+    position: fixed;
+    top: 0; width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* --- General Section Styles --- */
+.section {
+    min-height: 100vh;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title { font-size: 2rem; color: var(--text-main); margin-bottom: 40px; display: flex; align-items: center; }
+.section-title::after { content: ""; display: block; height: 1px; width: 300px; background-color: var(--surface); margin-left: 20px; }
+
+/* --- Hero Section --- */
+.intro-tag { color: var(--accent); margin-bottom: 15px; font-weight: 600; font-family: monospace;}
+.hero-content h1 { font-size: 4.5rem; color: #e6f1ff; line-height: 1.1; margin-bottom: 10px; }
+.hook-text { font-size: 4rem; color: var(--text-muted); line-height: 1.1; margin-bottom: 25px; }
+.hero-desc { max-width: 540px; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 50px; }
+
+.primary-btn {
+    display: inline-block; padding: 15px 30px; color: var(--accent);
+    background-color: transparent; border: 1px solid var(--accent);
+    border-radius: 5px; text-decoration: none; font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.primary-btn:hover { background-color: rgba(100, 255, 218, 0.1); }
+
+/* --- About Section (With Avatar) --- */
+.about-container { display: flex; gap: 50px; align-items: center; }
+.about-text { flex: 3; color: var(--text-muted); font-size: 1.1rem; }
+.about-text p { margin-bottom: 20px; }
+.avatar-wrapper { flex: 2; position: relative; max-width: 300px; margin: 0 auto;}
+.avatar-frame { position: relative; border-radius: 10px; background-color: var(--accent); transition: transform 0.3s ease; }
+.avatar-frame::after {
+    content: ""; display: block; position: absolute; width: 100%; height: 100%;
+    border: 2px solid var(--accent); top: 20px; left: 20px; border-radius: 10px;
+    z-index: -1; transition: top 0.3s, left 0.3s;
+}
+.avatar-frame:hover { transform: translate(-5px, -5px); }
+.avatar-frame:hover::after { top: 25px; left: 25px; }
+.avatar-img {
+    width: 100%; border-radius: 10px; filter: grayscale(100%) contrast(1.2);
+    transition: filter 0.3s ease; mix-blend-mode: multiply; 
+}
+.avatar-frame:hover .avatar-img { filter: grayscale(0%); mix-blend-mode: normal; }
+
+/* --- Skills Grid --- */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.skill-card { background: var(--surface); padding: 30px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s; }
+.skill-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.skill-card h3 { color: var(--text-main); margin-bottom: 15px; font-size: 1.2rem; }
+.skill-card p { color: var(--text-muted); }
+
+/* --- Projects Section --- */
+.project-grid { display: grid; gap: 50px; }
+.project-card { background: var(--surface); border-radius: 10px; padding: 40px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s; }
+.project-card:hover { transform: translateY(-5px); }
+.project-overline { color: var(--accent); font-family: monospace; font-size: 0.9rem; margin-bottom: 10px; }
+.project-content h3 { font-size: 1.8rem; margin-bottom: 20px; color: #e6f1ff; }
+.project-desc { background-color: #020c1b; padding: 25px; border-radius: 5px; color: var(--text-muted); margin-bottom: 20px; }
+.project-tech-list { list-style: none; display: flex; gap: 20px; color: var(--text-muted); font-family: monospace; font-size: 0.9rem; }
+
+/* --- Video Demo Modal --- */
+.video-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(10, 25, 47, 0.95); backdrop-filter: blur(10px);
+    z-index: 100000; display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    cursor: auto !important; 
+}
+.video-overlay.active { opacity: 1; pointer-events: auto; }
+
+/* Modal box eke size eka screen eken eliyata yana eka nawaththanawa */
+.video-container {
+    position: relative; width: 85%; max-width: 1000px; 
+    max-height: 85vh; /* Screen height eken 85% ta wada loku wenna denne na */
+    background: #000; border-radius: 12px; overflow: hidden; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(100, 255, 218, 0.2);
+    transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; justify-content: center; align-items: center;
+}
+.video-overlay.active .video-container { transform: scale(1); }
+
+/* Video dekama crop wenne nathuwa full penna meka danna oni */
+#demo-video, #edunova-demo-video { 
+    width: 100%; 
+    max-height: 85vh; /* Video ekath screen eken eliyata yanne na */
+    object-fit: contain; /* Mulu video ekama box eka athule lassanata fit karanawa (Crop wenne na) */
+    display: block; outline: none; cursor: auto !important; 
+}
+
+.close-video {
+    position: absolute; top: 10px; right: 20px; color: rgba(255, 255, 255, 0.7);
+    font-size: 35px; cursor: pointer !important; z-index: 10;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8); transition: color 0.3s;
+}
+.close-video:hover { color: var(--accent); }
+
+/* --- Experience Timeline --- */
+.timeline { border-left: 2px solid var(--surface); padding-left: 30px; }
+.timeline-item { margin-bottom: 40px; position: relative; }
+.timeline-item::before {
+    content: ""; position: absolute; width: 15px; height: 15px;
+    background: var(--accent); border-radius: 50%; left: -39px; top: 5px;
+}
+.timeline-item h3 { color: #e6f1ff; font-size: 1.4rem; }
+.timeline-item h4 { color: var(--accent); font-weight: 400; margin-bottom: 15px; font-size: 1.1rem;}
+.timeline-item p { color: var(--text-muted); max-width: 600px; }
+
+/* --- Contact Section --- */
+#contact { text-align: center; justify-content: center; align-items: center; min-height: 80vh; }
+.contact-overline { color: var(--accent); font-family: monospace; margin-bottom: 15px; }
+.contact-title { font-size: 3.5rem; color: #e6f1ff; margin-bottom: 20px; }
+.contact-content p { color: var(--text-muted); max-width: 500px; margin: 0 auto 40px auto; }
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3rem; }
+    .hook-text { font-size: 2.5rem; }
+    .about-container { flex-direction: column; }
+    .nav-links { display: none; } 
+}
