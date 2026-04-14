@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rithika Sellapperuma | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="video-overlay" id="video-overlay">
+        <div class="video-container">
+            <span class="close-video" id="close-video">&times;</span>
+            <video id="demo-video" controls>
+                <source src="cricket-demo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">Rithika.</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero" class="section">
+        <div class="hero-content reveal">
+            <p class="intro-tag">Hello, my name is</p>
+            <h1>Rithika Sellapperuma</h1>
+            <h2 class="hook-text">I build things for the web.</h2>
+            <p class="hero-desc">I'm a Computer Science student specializing in building (and occasionally designing) exceptional digital experiences, modern architectures, and AI integrations.</p>
+            <a href="#projects" class="primary-btn">Check out my work</a>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <h2 class="section-title reveal">About Me</h2>
+        <div class="about-container reveal">
+            <div class="about-text">
+                <p>Hello! My name is Rithika and I enjoy creating things that live on the internet. My interest in web development and software engineering started back when I decided to try editing custom web themes — turns out hacking together HTML & CSS taught me a lot about core programming!</p>
+                <p>Fast-forward to today, and I've had the privilege of working on comprehensive Learning Management Systems, data structure algorithms, and AI video generation projects.</p>
+            </div>
+            <div class="avatar-wrapper">
+                <div class="avatar-frame">
+                    <img src="avatar.png" alt="Rithika Sellapperuma" class="avatar-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title reveal">Technical Toolkit</h2>
+        <div class="skills-grid reveal">
+            <div class="skill-card">
+                <h3>Core Languages</h3>
+                <p>C, C++, JavaScript, Python, HTML5, CSS3</p>
+            </div>
+            <div class="skill-card">
+                <h3>Frameworks & Tools</h3>
+                <p>React, Node.js, GSAP, Git, GitHub</p>
+            </div>
+            <div class="skill-card">
+                <h3>Concepts</h3>
+                <p>Data Structures & Algorithms, OOP, AI Prompting</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2 class="section-title reveal">Featured Projects</h2>
+        <div class="project-grid">
+            
+                    <div class="project-card reveal">
+                <div class="project-content">
+                    <p class="project-overline">Featured Project</p>
+                    <h3>Edunova LMS</h3>
+                    <div class="project-desc">
+                        <p>A comprehensive full-stack Learning Management System designed to streamline the educational experience for modern students.</p>
+                    </div>
+                    <ul class="project-tech-list">
+                        <li>Web Dev</li>
+                        <li>Full-Stack</li>
+                        <li>Database</li>
+                    </ul>
+                    <button class="primary-btn demo-btn" id="open-edunova-demo" style="margin-top: 20px;">> Watch Demo</button>
+                </div>
+            </div>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-content">
+                    <p class="project-overline">Featured Project</p>
+                    <h3>Cricket Player Performance Tracker</h3>
+                    <div class="project-desc">
+                        <p>An algorithmic analysis tool built using C and linked lists to track and evaluate player metrics efficiently.</p>
+                    </div>
+                    <ul class="project-tech-list">
+                        <li>C Programming</li>
+                        <li>DSA</li>
+                    </ul>
+                    <button class="primary-btn demo-btn" id="open-video-demo" style="margin-top: 20px;">> Watch Demo</button>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="project-content">
+                    <p class="project-overline">Featured Project</p>
+                    <h3>AI Cinematic Shorts</h3>
+                    <div class="project-desc">
+                        <p>A collection of AI-generated short films and visuals exploring prompt engineering and creative storytelling.</p>
+                    </div>
+                    <ul class="project-tech-list">
+                        <li>AI Generation</li>
+                        <li>Video Editing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2 class="section-title reveal">Experience & Leadership</h2>
+        <div class="timeline reveal">
+            <div class="timeline-item">
+                <h3>Faculty Coordinator</h3>
+                <h4>IEEE Student Branch</h4>
+                <p>Facilitated communication between university faculty and students, organized technical workshops, and led collaborative initiatives to foster technological innovation.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Event Coordinator</h3>
+                <h4>Rotaract Club</h4>
+                <p>Managed team logistics, coordinated successful club events, and honed leadership and communication skills.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Digital Platform Manager</h3>
+                <h4>Cozy Nest, Weligama</h4>
+                <p>Overseeing the digital presence and managing booking systems (Airbnb, Booking.com) for a real-world villa rental business.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-content reveal">
+            <p class="contact-overline">What's Next?</p>
+            <h2 class="contact-title">Get In Touch</h2>
+            <p>I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+            <a href="mailto:sellapperumarithika@gmail.com" class="primary-btn">Say Hello</a>
+        </div>
+    </section>
+
+
+    <div class="video-overlay" id="edunova-video-overlay">
+        <div class="video-container">
+            <span class="close-video" id="close-edunova-video">&times;</span>
+            <video id="edunova-demo-video" controls>
+                <source src="edunova-demo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
